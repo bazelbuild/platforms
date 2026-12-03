@@ -1,3 +1,5 @@
+_HOST_EXEC_PROPERTIES_ENV = "BAZEL_INCOMPATIBLE_HOST_EXEC_PROPERTIES"
+
 def _translate_cpu(arch):
     if arch in ["i386", "i486", "i586", "i686", "i786", "x86"]:
         return "x86_32"
@@ -38,8 +40,14 @@ def _host_platform_repo_impl(rctx):
     cpu = _translate_cpu(rctx.os.arch)
     os = _translate_os(rctx.os.name)
 
-    cpu = "" if cpu == None else "  '@platforms//cpu:%s',\n" % cpu
-    os = "" if os == None else "  '@platforms//os:%s',\n" % os
+    cpu_constraint = "" if cpu == None else "  '@platforms//cpu:%s',\n" % cpu
+    os_constraint = "" if os == None else "  '@platforms//os:%s',\n" % os
+    isa = "" if cpu == None else '    "ISA": "%s",\n' % cpu
+    os_family = "" if os == None else '    "OSFamily": "%s",\n' % ("macos" if os == "osx" else os)
+    if hasattr(rctx, "getenv"):
+        use_host_exec_properties = rctx.getenv(_HOST_EXEC_PROPERTIES_ENV, "1") == "1"
+    else:
+        use_host_exec_properties = rctx.os.environ.get(_HOST_EXEC_PROPERTIES_ENV, "1") == "1"
 
     rctx.file("BUILD.bazel", """
 # DO NOT EDIT: automatically generated BUILD file
@@ -50,7 +58,12 @@ exports_files(["constraints.bzl"])
 # DO NOT EDIT: automatically generated constraints list
 HOST_CONSTRAINTS = [
 %s%s]
-""" % (cpu, os))
+
+HOST_EXEC_PROPERTIES = {
+%s%s}
+
+USE_HOST_EXEC_PROPERTIES = %r
+""" % (cpu_constraint, os_constraint, isa, os_family, use_host_exec_properties))
 
     if hasattr(rctx, "repo_metadata"):
         return rctx.repo_metadata(reproducible = True)
@@ -58,10 +71,8 @@ HOST_CONSTRAINTS = [
 
 host_platform_repo = repository_rule(
     implementation = _host_platform_repo_impl,
-    doc = """Generates constraints for the host platform. The constraints.bzl
-file contains a single <code>HOST_CONSTRAINTS</code> variable, which is a
-list of strings, each of which is a label to a <code>constraint_value</code>
-for the host platform.""",
+    doc = """Generates constraints and execution properties for the host platform.""",
+    environ = [_HOST_EXEC_PROPERTIES_ENV],
     local = True,
 )
 
