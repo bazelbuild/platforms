@@ -1,10 +1,13 @@
 # Host platform detection
 
-load("@host_platform//:constraints.bzl", "HOST_CONSTRAINTS")
+load("@host_platform//:constraints.bzl", "HOST_CONSTRAINTS", "HOST_EXEC_PROPERTIES", "USE_HOST_EXEC_PROPERTIES")
 
 package(default_visibility = ["//visibility:public"])
 
-exports_files(["constraints.bzl", "extension.bzl"])
+exports_files([
+    "constraints.bzl",
+    "extension.bzl",
+])
 
 filegroup(
     name = "srcs",
@@ -14,6 +17,8 @@ filegroup(
 platform(
     name = "host",
     constraint_values = HOST_CONSTRAINTS,
+    # Opt out with --repo_env=BAZEL_INCOMPATIBLE_HOST_EXEC_PROPERTIES=0.
+    exec_properties = HOST_EXEC_PROPERTIES if USE_HOST_EXEC_PROPERTIES else {},
 )
 
 # The following filegroup targets are essentially bzl_library targets.
