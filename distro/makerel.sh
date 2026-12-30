@@ -61,7 +61,7 @@ Use this to update Bazel's distdir_deps.bzl
 
 Copy/paste this to mirror the file.
 
-  gsutil cp /tmp/platforms-$version.tar.gz "gs://bazel-mirror/${path}"
-  gsutil setmeta -h "Cache-Control: public, max-age=31536000" "gs://bazel-mirror/${path}"
+  gcloud storage cp /tmp/platforms-$version.tar.gz "gs://bazel-mirror/${path}"
+  gcloud storage objects update --cache-control="public, max-age=31536000" "gs://bazel-mirror/${path}"
 
 INP
