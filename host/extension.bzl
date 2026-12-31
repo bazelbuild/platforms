@@ -23,7 +23,7 @@ def _translate_cpu(arch):
 
 def _translate_os(os):
     if os.startswith("mac os"):
-        return "osx"
+        return "macos"
     if os.startswith("freebsd"):
         return "freebsd"
     if os.startswith("openbsd"):

@@ -14,7 +14,7 @@ tasks:
     test_targets:
     - "//..."
     environment:
-      EXPECTED_HOST_CONSTRAINTS: '["@platforms//cpu:x86_64", "@platforms//os:osx"]'
+      EXPECTED_HOST_CONSTRAINTS: '["@platforms//cpu:x86_64", "@platforms//os:macos"]'
   macos_arm64:
     platform: macos_arm64
     build_targets:
@@ -22,7 +22,7 @@ tasks:
     test_targets:
     - "//..."
     environment:
-      EXPECTED_HOST_CONSTRAINTS: '["@platforms//cpu:aarch64", "@platforms//os:osx"]'
+      EXPECTED_HOST_CONSTRAINTS: '["@platforms//cpu:aarch64", "@platforms//os:macos"]'
   windows:
     platform: windows
     build_targets:

@@ -67,15 +67,15 @@ constraint_value(
     constraint_setting = ":os",
 )
 
-# TODO(b/138656886): Rename this to macos instead of osx.
 constraint_value(
-    name = "osx",
+    name = "macos",
     constraint_setting = ":os",
 )
 
+# TODO(b/138656886): Remove this and use 'macos' moving forward
 alias(
-    name = "macos",
-    actual = ":osx",
+    name = "osx",
+    actual = ":macos",
 )
 
 constraint_value(
